@@ -328,6 +328,11 @@ def workflow(benchmark, benchmark_input_size, repetitions, trigger, workflow_nam
         size=benchmark_input_size,
         replace_existing=experiment_config.update_storage
     )
+    
+    print("*****************INPUT CONFIG****************")
+    entire_payload = {"request_id": "id", "payload": input_config}
+    print(str(entire_payload).replace("'", "\\\""))
+    print("************DONE*************")
 
     workflow = deployment_client.get_workflow(
         benchmark_obj, workflow_name if workflow_name else deployment_client.default_function_name(benchmark_obj)

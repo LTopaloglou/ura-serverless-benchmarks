@@ -73,6 +73,8 @@ if args.local:
 print("Update typing-extensions (resolving bug with mypy)")
 execute(". {}/bin/activate && pip3 install typing-extensions --upgrade".format(env_dir))
 
+'''
+Skip this part as the benchmark data is already contained in this artifact.
 print("Download benchmarks data")
 try:
     execute("git submodule update --init --recursive")
@@ -99,4 +101,4 @@ if args.with_pypapi:
     execute("python3 setup.py build")
     execute("python3 pypapi/papi_build.py")
     os.chdir(cur_dir)
-
+'''
